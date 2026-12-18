@@ -4,7 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Static single-page portfolio for Jessé Oliveira (Data Engineer & AI). No framework, no build step — three files: `index.html`, `style.css`, `script.js`.
+Static single-page portfolio for Jessé Oliveira (Data Engineer & AI). No framework, no build step — four files: `index.html`, `style.css`, `script.js`, `i18n.js`.
+
+## Languages (PT ↔ EN)
+
+Portuguese is the source text, written directly in `index.html`. English lives only in the `EN` dictionary in `i18n.js`.
+
+- Every translatable element has `data-i18n="key"`; its `innerHTML` is swapped (so keys may contain `<strong>`, `<em>`, `<span class="text-accent">`).
+- Attributes use `data-i18n-attr="aria-label:key"` (several separated by `;`). `<title>` and meta description use the `meta.*` keys.
+- **When adding or editing text, add/update the matching key in `EN`** — a missing key falls back to Portuguese and logs `[i18n] missing EN key` in the console.
+- Technology names, tags and certification names are not translated (only tags with Portuguese words have keys).
+- Initial language: `?lang=en|pt` in the URL > `localStorage.lang` > first PT/EN entry in `navigator.languages` > Portuguese. The `#langSwitch` button in the navbar toggles and saves the choice, and sets `<html lang>`.
 
 ## Preview locally
 

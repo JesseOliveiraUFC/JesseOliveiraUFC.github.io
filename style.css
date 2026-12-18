@@ -136,6 +136,49 @@ body {
 .nav-toggle.open span:nth-child(2) { opacity: 0; }
 .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+/* Language switch (PT / EN) */
+.nav-menu { margin-left: auto; }
+
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 24px;
+    padding: 3px;
+    background: transparent;
+    border: 1px solid rgba(79, 142, 247, 0.4);
+    border-radius: 6px;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: background var(--ease), border-color var(--ease);
+}
+
+.lang-switch:hover {
+    background: rgba(79, 142, 247, 0.06);
+    border-color: var(--accent);
+}
+
+.lang-switch:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.lang-opt {
+    padding: 4px 9px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    color: var(--muted);
+    transition: color var(--ease), background var(--ease);
+}
+
+.lang-opt.active {
+    color: var(--accent);
+    background: rgba(79, 142, 247, 0.16);
+}
+
 /* === Hero === */
 .hero {
     min-height: 100vh;
@@ -895,7 +938,16 @@ body {
     .photo-frame { width: 180px; height: 180px; }
 }
 
+@media (min-width: 641px) and (max-width: 860px) {
+    .nav-menu    { gap: 18px; }
+    .lang-switch { margin-left: 16px; }
+}
+
 @media (max-width: 640px) {
+    /* Logo on the left, then the language switch, then the hamburger */
+    .lang-switch { order: 2; margin-left: auto; margin-right: 12px; }
+    .nav-toggle  { order: 3; }
+
     .nav-menu {
         display: none;
         position: absolute;
